@@ -57,17 +57,18 @@ export default function ReservationForm({ restaurantId }: Props) {
 
   return (
     <>
-      {/* Botão Flutuante Fixo no Rodapé (Estilo iFood/Uber) */}
-      <div className="fixed bottom-0 left-0 right-0 p-4 bg-white border-t border-gray-200 z-50 md:static md:bg-transparent md:border-none md:p-0 md:mt-8">
-        <button
-          onClick={() => setIsOpen(true)}
-          className="w-full md:w-auto md:px-8 bg-black text-white font-bold py-3 rounded-xl shadow-lg hover:bg-gray-800 transition-all"
-        >
-          📅 Reservar Mesa
-        </button>
-      </div>
+      {/* O Botão agora é 'livre'. 
+         Quem decide a posição dele é a página principal (o Header).
+         Mudamos a cor para Laranja (orange-600) e arredondamos (rounded-full) para ficar igual à foto.
+      */}
+      <button
+        onClick={() => setIsOpen(true)}
+        className="bg-orange-600 text-white font-bold py-3 px-8 rounded-full shadow-lg hover:bg-orange-700 transition-all flex items-center gap-2 transform hover:scale-105"
+      >
+        📅 Fazer Reserva
+      </button>
 
-      {/* MODAL (Janela que abre) */}
+      {/* --- MODAL (Janela que abre) - Esta parte continua igual --- */}
       {isOpen && (
         <div className="fixed inset-0 bg-black/50 z-[60] flex items-center justify-center p-4 backdrop-blur-sm">
           <div className="bg-white rounded-2xl w-full max-w-md p-6 shadow-2xl relative animate-in fade-in zoom-in duration-200">
@@ -79,11 +80,11 @@ export default function ReservationForm({ restaurantId }: Props) {
               ✕
             </button>
 
-            <h2 className="text-2xl font-bold mb-1">Fazer Reserva</h2>
+            <h2 className="text-2xl font-bold mb-1 text-gray-900">Fazer Reserva</h2>
             <p className="text-gray-500 text-sm mb-6">Preencha para solicitar sua mesa.</p>
 
             {success ? (
-              <div className="bg-green-50 text-green-700 p-4 rounded-xl text-center">
+              <div className="bg-green-50 text-green-700 p-4 rounded-xl text-center border border-green-200">
                 ✅ <strong>Pedido enviado!</strong><br/>
                 O restaurante confirmará em breve.
               </div>
@@ -94,7 +95,7 @@ export default function ReservationForm({ restaurantId }: Props) {
                   <input 
                     required
                     type="text" 
-                    className="w-full mt-1 p-3 border rounded-lg bg-gray-50 focus:bg-white focus:ring-2 focus:ring-black outline-none transition"
+                    className="w-full mt-1 p-3 border rounded-lg bg-gray-50 focus:bg-white focus:ring-2 focus:ring-orange-500 outline-none transition"
                     placeholder="Ex: Ana Silva"
                     onChange={e => setFormData({...formData, name: e.target.value})}
                   />
@@ -106,7 +107,7 @@ export default function ReservationForm({ restaurantId }: Props) {
                     <input 
                       required
                       type="date" 
-                      className="w-full mt-1 p-3 border rounded-lg bg-gray-50"
+                      className="w-full mt-1 p-3 border rounded-lg bg-gray-50 focus:ring-orange-500 focus:ring-2 outline-none"
                       onChange={e => setFormData({...formData, date: e.target.value})}
                     />
                   </div>
@@ -115,7 +116,7 @@ export default function ReservationForm({ restaurantId }: Props) {
                     <input 
                       required
                       type="time" 
-                      className="w-full mt-1 p-3 border rounded-lg bg-gray-50"
+                      className="w-full mt-1 p-3 border rounded-lg bg-gray-50 focus:ring-orange-500 focus:ring-2 outline-none"
                       onChange={e => setFormData({...formData, time: e.target.value})}
                     />
                   </div>
@@ -125,19 +126,19 @@ export default function ReservationForm({ restaurantId }: Props) {
                   <div>
                     <label className="block text-sm font-medium text-gray-700">Pessoas</label>
                     <select 
-                      className="w-full mt-1 p-3 border rounded-lg bg-gray-50"
+                      className="w-ful l mt-1 p-3 border rounded-lg bg-gray-50 focus:ring-orange-500 focus:ring-2 outline-none"
                       onChange={e => setFormData({...formData, people: Number(e.target.value)})}
                     >
                       {[1,2,3,4,5,6,8,10].map(n => <option key={n} value={n}>{n} pessoas</option>)}
                     </select>
                   </div>
                   <div>
-                    <label className="block text-sm font-medium text-gray-700">WhatsApp</label>
+                    <label className="block text-sm font-medium text-gray-700">Telemóvel</label>
                     <input 
                       required
                       type="tel" 
                       placeholder="912 345 678"
-                      className="w-full mt-1 p-3 border rounded-lg bg-gray-50"
+                      className="w-full mt-1 p-3 border rounded-lg bg-gray-50 focus:ring-orange-500 focus:ring-2 outline-none"
                       onChange={e => setFormData({...formData, phone: e.target.value})}
                     />
                   </div>
@@ -146,7 +147,7 @@ export default function ReservationForm({ restaurantId }: Props) {
                 <button 
                   disabled={loading}
                   type="submit" 
-                  className="w-full bg-black text-white font-bold py-3 rounded-xl hover:bg-gray-800 disabled:opacity-50 mt-2"
+                  className="w-full bg-orange-600 text-white font-bold py-3 rounded-xl hover:bg-orange-700 disabled:opacity-50 mt-2 transition-colors"
                 >
                   {loading ? 'Enviando...' : 'Confirmar Reserva'}
                 </button>
